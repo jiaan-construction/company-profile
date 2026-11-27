@@ -29,7 +29,7 @@ def _inline(t):
 
 
 def md(src):
-    out, lines, i = [], src.split('\n'), 0
+    out, lines, i, used_ids = [], src.split('\n'), 0, set()
     while i < len(lines):
         ln = lines[i]
         if not ln.strip():
@@ -50,7 +50,18 @@ def md(src):
             out.append('</tbody></table></div>')
         elif re.match(r'^#{1,4} ', ln):                            # 标题
             lvl = len(ln) - len(ln.lstrip('#'))
-            out.append(f'<h{lvl}>{_inline(ln[lvl:].strip())}</h{lvl}>')
+            raw = ln[lvl:].strip()
+            slug = re.sub(r'[^a-z0-9]+', '-', raw.lower()).strip('-')
+            if slug in used_ids:
+                n = 2
+                while f'{slug}-{n}' in used_ids:
+                    n += 1
+                slug = f'{slug}-{n}'
+            if slug:
+                used_ids.add(slug)
+                out.append(f'<h{lvl} id="{slug}">{_inline(raw)}</h{lvl}>')
+            else:
+                out.append(f'<h{lvl}>{_inline(raw)}</h{lvl}>')
             i += 1
         elif ln.startswith('> '):                                  # 引用
             block = []

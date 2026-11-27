@@ -1,7 +1,7 @@
 # Registrations, Certifications & Insurance
 
 **JIA AN CONSTRUCTION PTE. LTD.** · UEN 202204260G
-*Verified against original certificates on 22 August 2026.*
+*Certificate originals for bizSAFE, SLOTS and the work-injury policy were read on 22 August 2026. The BCA listing was checked on the BCA Directory on 12 October 2026. The bizSAFE status below was updated on 27 November 2026.*
 
 ---
 
@@ -24,8 +24,8 @@ This certificate is no longer valid. bizSAFE Level 3 means our risk management p
 |---|---|
 | Workhead | **CR01 Minor Construction Works** |
 | Grade | Single Grade |
-| Valid to | **1 November 2028** |
-| Listing | BCA Contractors Registry (Directory contact: +65 8546 1360) |
+| Valid to | **31 October 2028** |
+| Listing | BCA Contractors Registry, checked 12 October 2026 |
 
 ### SCAL / SLOTS — Singapore List of Trade Subcontractors
 
@@ -74,9 +74,8 @@ We would rather write that plainly than tick a box and hope nobody checks. Where
 | SLOTS CS08 | 31 Oct 2028 | — |
 | BCA CR01 | 31 Oct 2028 | — |
 
-> **This page states our certification status as at 22 August 2026.**
-> Updated 27 November 2026: bizSAFE Level 3 expired on 22 October 2026 and renewal is in progress. Please do not quote it as current in a submission; ask us for the new certificate.
+> bizSAFE Level 3 expired on 22 October 2026. Renewal is in progress. Do not quote it as a current certificate. Ask for the new certificate before using it in a submission. The other dates on this page are the dates printed on each document, or the date that document was checked.
 
 ---
 
-*Certificate copies are available on request. Contact: Mr. Jason Lan · +65 8546 1360 · jiaanjason1360@gmail.com*
+*Certificate copies are available on request.*

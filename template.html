@@ -40,6 +40,11 @@ body{margin:0;background:var(--ground);color:var(--ink);
 .stat b{display:block;font:700 26px/1.1 var(--sans);color:var(--navy);
         font-variant-numeric:tabular-nums}
 .stat span{font-size:12.5px;color:var(--ink-2);letter-spacing:.02em}
+.asof{max-width:860px;margin:14px auto 0;font-size:13px;color:var(--ink-2)}
+.reach{background:#fff;border-bottom:1px solid var(--rule)}
+.reach .in{max-width:860px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;font-size:15px}
+.reach span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.reach a{color:var(--navy);font-weight:600;text-decoration:none}
 
 /* ── 导航 ── */
 nav{position:sticky;top:0;z-index:9;background:rgba(255,255,255,.96);
@@ -98,24 +103,35 @@ footer .fine{margin-top:20px;padding-top:16px;font-size:12.5px;color:#7B90AE;
 <header class="head">
   <div class="in">
     <h1>JIA AN CONSTRUCTION PTE. LTD.</h1>
-    <p class="tag">Qualified tower crane operators for main contractors</p>
-    <p class="tag-zh">新加坡塔吊司机供应</p>
-    <p class="meta">UEN 202204260G　·　Incorporated 8 February 2022　·　bizSAFE Level 3 (expired 22 Oct 2026)</p>
+    <p class="tag">Professional tower crane operator supply in Singapore</p>
+    <p class="tag-zh">新加坡专业塔吊司机供应与调度</p>
+    <p class="meta">UEN 202204260G　·　Incorporated 8 February 2022</p>
   </div>
 </header>
 <div class="rule"></div>
 
 <div class="stats"><div class="in">
-  <div class="stat"><b>27</b><span>project sites, as at 31 Oct 2026</span></div>
+  <div class="stat"><b>27</b><span>project sites served</span></div>
   <div class="stat"><b>16</b><span>main contractor groups</span></div>
-  <div class="stat"><b>17</b><span>sites active on that date</span></div>
+  <div class="stat"><b>17</b><span>sites then active</span></div>
+</div>
+<p class="asof">Figures as at 31 October 2026. This is not a count of the sites active today.</p>
+</div>
+
+<div class="reach"><div class="in">
+  <span>Contact</span>
+  <b>Mr. Jason Lan, Director</b>
+  <a href="tel:+6585461360">+65 8546 1360</a>
+  <a href="mailto:jiaanjason1360@gmail.com">jiaanjason1360@gmail.com</a>
 </div></div>
 
 <nav><div class="in" role="tablist">
-  <button role="tab" aria-selected="true"  data-t="en">Company Profile</button>
-  <button role="tab" aria-selected="false" data-t="zh">公司简介（中文）</button>
-  <button role="tab" aria-selected="false" data-t="track">Track Record</button>
-  <button role="tab" aria-selected="false" data-t="certs">Certifications</button>
+  <button role="tab" aria-selected="true"  data-t="en" data-anchor="">Overview</button>
+  <button role="tab" aria-selected="false" data-t="en" data-anchor="services">Services</button>
+  <button role="tab" aria-selected="false" data-t="en" data-anchor="about">About</button>
+  <button role="tab" aria-selected="false" data-t="track">Track record</button>
+  <button role="tab" aria-selected="false" data-t="certs">Compliance</button>
+  <button role="tab" aria-selected="false" data-t="zh">中文</button>
 </div></nav>
 
 <main>
@@ -126,11 +142,10 @@ footer .fine{margin-top:20px;padding-top:16px;font-size:12.5px;color:#7B90AE;
 </main>
 
 <footer><div class="in">
-  <b>Mr. Jason Lan</b><br>
-  +65 8546 1360　·　<a href="mailto:jiaanjason1360@gmail.com">jiaanjason1360@gmail.com</a><br>
-  1 North Bridge Road, #06-17 High Street Centre, Singapore 179094
+  JIA AN CONSTRUCTION PTE. LTD.
   <div class="fine">
-    Documents last verified 22 August 2026. Certificate copies available on request.<br>
+    The three figures above are the position at 31 October 2026. Each registration on Compliance carries its own check date.<br>
+    Certificate copies are available on request.<br>
     Source: <a href="https://github.com/jiaan-construction/company-profile">github.com/jiaan-construction/company-profile</a>
   </div>
 </div></footer>
@@ -138,17 +153,36 @@ footer .fine{margin-top:20px;padding-top:16px;font-size:12.5px;color:#7B90AE;
 <script>
 (function(){
   var tabs=[].slice.call(document.querySelectorAll('nav button'));
-  function show(id){
+  function show(id, anchor){
     tabs.forEach(function(b){
-      var on=b.dataset.t===id;
-      b.setAttribute('aria-selected',on);
-      document.getElementById(b.dataset.t).hidden=!on;
+      var on=b.dataset.t===id && (b.dataset.anchor||'')===(anchor||'');
+      b.setAttribute('aria-selected', on);
+      document.getElementById(b.dataset.t).hidden = b.dataset.t!==id;
     });
-    if(history.replaceState)history.replaceState(null,'','#'+id);
+    if(history.replaceState) history.replaceState(null,'', anchor ? '#'+anchor : '#'+id);
+    var el = anchor && document.getElementById(anchor);
+    if(el) el.scrollIntoView({block:'start'});
+    else window.scrollTo({top:0});
   }
-  tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.t);window.scrollTo({top:0});});});
-  var h=(location.hash||'').slice(1);
-  if(h&&document.getElementById(h))show(h);
+  tabs.forEach(function(b){
+    b.addEventListener('click', function(){ show(b.dataset.t, b.dataset.anchor||''); });
+  });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if(!el) return;
+    var section = el.closest('section') || el;
+    e.preventDefault();
+    show(section.id, el===section ? '' : id);
+  });
+  var start = (location.hash||'').slice(1);
+  var el = start && document.getElementById(start);
+  if(el){
+    var section = el.closest('section') || el;
+    show(section.id, el===section ? '' : start);
+  }
 })();
 </script>
 </body>

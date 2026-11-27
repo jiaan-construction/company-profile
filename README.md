@@ -12,7 +12,7 @@ UEN 202204260G · Incorporated 8 February 2022 · bizSAFE Level 3 (expired 22 Oc
 | | |
 |---|---|
 | **Company profile** | [English](./Company-Profile-EN.md) · [中文](./公司简介_中文.md) |
-| **Project track record** | [Track-Record.md](./Track-Record.md) — 24 project sites since 2022 |
+| **Project track record** | [Track-Record.md](./Track-Record.md) — 27 project sites as at 31 October 2026 |
 | **Registrations & insurance** | [Certifications.md](./Certifications.md) — bizSAFE, BCA, SLOTS, WICA |
 
 The Chinese version is written for Chinese main contractors, not translated from the English. Both describe the same company.
