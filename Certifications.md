@@ -72,7 +72,7 @@ We would rather write that plainly than tick a box and hope nobody checks. Where
 | **bizSAFE Level 3** | **Expired 22 Oct 2026** | Audit booking + RM plan review — start at least 3 months ahead |
 | WICA insurance | 31 Jan 2027 | Renew with insurer 1 month ahead |
 | SLOTS CS08 | 31 Oct 2028 | — |
-| BCA CR01 | 1 Nov 2028 | — |
+| BCA CR01 | 31 Oct 2028 | — |
 
 > **This page states our certification status as at 22 August 2026.**
 > Updated 27 November 2026: bizSAFE Level 3 expired on 22 October 2026 and renewal is in progress. Please do not quote it as current in a submission; ask us for the new certificate.

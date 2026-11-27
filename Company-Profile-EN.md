@@ -1,86 +1,66 @@
+> 2026-11-28. Aligned with the Chinese profile. Project figures are as at 31 October 2026. bizSAFE Level 3 expired on 22 October 2026; renewal is in progress. For Singapore main contractors. Chinese contractors use [公司简介_中文.md](公司简介_中文.md).
+
 # JIA AN CONSTRUCTION PTE. LTD.
 
-**Tower crane operators for Singapore construction sites**
-UEN 202204260G · Incorporated 8 February 2022 · bizSAFE Level 3 (expired 22 Oct 2026)
+**Supply of Qualified Tower Crane Operators**
 
----
+## Company overview
 
-## What we actually do
+JIA AN Construction Pte. Ltd. (UEN 202204260G) is an exempt private company limited by shares, incorporated in Singapore on 8 February 2022. The company supplies qualified tower crane operators to main contractors and construction companies. The supply covers tower cranes and luffing-jib cranes, on day shift, night shift, or a continuous rotation, according to the project programme.
 
-We put MOM-registered tower crane operators on your site and keep them there.
+From incorporation to 31 October 2026, the company had supplied operators to **27 project sites** in Singapore for 16 main contractor groups. Seventeen of those sites were still active on that date. Repeat engagements include China Harbour Engineering Company (4 sites), Weima Builders (4), the Chip Eng Seng group (4), LC&T Builder (1971) (2), Teambuild Engineering & Construction, and Sinohydro Corporation. The track record table lists 18 contractor names, because some groups appear under more than one name. The full list is in [Track-Record.md](Track-Record.md).
 
-That is the business. Not a side line, not one of five services — it is the whole company. When a main contractor has cranes standing on a project and needs them run properly, on the shift pattern the programme demands, that is the call we take.
+The office arranges deployment, shift rosters, and day-to-day communication with site teams, and assigns operators to the crane type and shift pattern on each project.
 
-Around that core: relief and replacement operators, mobilisation planning for new sites, and timesheet and claim support so the monthly billing reconciles against your records.
+## Scope of services
 
-We do not currently offer crane erection, climbing, dismantling or maintenance, and we do not supply riggers or signalmen. Earlier projects where we did handle erection are marked as such in the [project track record](./Track-Record.md).
+- **Tower crane operator supply.** Qualified operators supplied to a main contractor for a project.
+- **Luffing-jib crane operator supply.** Operators for projects that use luffing-jib cranes.
+- **Day and night shifts.** Day shift, night shift, or both, according to the project programme.
+- **Continuous operation.** Rotating shifts where the project requires the crane to run without a daily stop.
+- **Deployment and scheduling.** Movement of operators across projects, including shift arrangements and operator changes, is handled by the office.
 
-**One thing we are upfront about:** on most of our projects the cranes belong to the main contractor. We are not a plant hire company and we don't market ourselves as one. What we bring is the crew, the shift cover, and the compliance paperwork that keeps MOM and your site safety team satisfied.
+The company does not supply crane equipment, and does not undertake erection, climbing, dismantling, or maintenance. It does not supply riggers or signalmen, prepare lifting plans, or carry out equipment inspection.
 
-## Since February 2022
+## Project delivery
 
-- **24 project sites** across Singapore, 17 of them still running.
-- **14 main contractors**, from Chinese state-owned builders to local HDB specialists.
-- **14 of those 24 sites are with contractors who came back to us** — CHEC five times, Weima Builders four, Chip Eng Seng three, LC&T twice.
+The company can arrange tower crane operators for several projects at the same time, with day, night, and continuous rotations set to each programme. Operators work to the qualification and licensing requirements of the relevant Singapore authorities, and to the site safety requirements and lifting arrangements set by the main contractor.
 
-That last number is the one we would point at. In this trade, contractors change crane crews when the crew doesn't turn up. Ours do.
+The work has covered housing, water and port infrastructure, and commercial and industrial projects. Names and status are those in the track record.
 
-At our last full count, in May 2026, we were running **48 cranes across 15 sites**. The site list has grown since and we have not re-counted — so we give you the date with the number rather than round it up. Operator strength is around 50, as at August 2026.
+## Registrations
 
-## Sectors we've worked in
+The items below were checked against the certificate originals on 22 August 2026. bizSAFE Level 3 expired on 22 October 2026, and renewal is in progress. Please ask the company for the current certificate. Do not quote the expired certificate as current in a submission.
 
-| Sector | Examples |
-|---|---|
-| HDB / BTO housing | Ghim Moh Contract 9, Jurong East N2C24, Woodlands N1C31, Holland Drive, Ulu Pandan |
-| Water & port infrastructure | Tuas WRP DTSS Phase 2 — Contracts C2A, C3C, C4A, C6A |
-| CBD high-rise | 8 Shenton Way (Skywaters Residences), 15 Enggor Street, 1 Sophia Road |
-| Industrial & factory | Sunview Way, Pioneer Turn, 43 Jalan Pemimpin, Prima Flour Mill, Jurong Island |
-| Institutional & conservation | Jurong Pioneer Junior College, Golden Mile Complex |
-
-Full project list: [Track-Record.md](./Track-Record.md)
-
-## How we run a site
-
-**Shift cover that holds.** Day, night, or 24-hour rotation. We currently run night shift and round-the-clock rotations on several projects — that is not a one-off arrangement we're describing, it's the normal operating pattern for part of our crew.
-
-**Same-day replacement.** Operators get sick, take leave, go home on emergency. We keep relief operators who already know the machines and hold the right certificates, so the crane doesn't stand idle waiting for a name to be cleared.
-
-**One person to call.** You are not routed through a call centre. Site issues, shift changes, timecard disputes — one number, and it gets picked up.
-
-**Paperwork that survives an audit.** Every operator is MOM-registered for the machine they're on. Timecards are signed on site and reconciled monthly against your records before we raise anything.
-
-**Safety, run with your team not against it.** Our bizSAFE Level 3 certificate expired on 22 October 2026; renewal is in progress. Site-specific lifting arrangements agreed with your competent person, daily pre-start checks, toolbox briefings, PPE and rigging gear control, wind-speed cut-off discipline, and anti-collision planning where cranes overlap. We work to your HSE team's permit-to-work system, not a parallel one of our own.
-
-## Registrations & insurance
-
-| | Reference | Valid to |
+| Item | Reference | Term |
 |---|---|---|
-| bizSAFE Level 3 — WSH Council | Cert. E43636 | **Expired** 22 Oct 2026 — renewal in progress |
-| BCA Registered Contractor — CR01 Minor Construction Works | Single Grade | 1 Nov 2028 |
-| SCAL / SLOTS — CS08 Structural Steel Work | Cert. 23/SM/0367 | 31 Oct 2028 |
-| Work Injury Compensation — China Taiping Insurance (Singapore) | Policy DWCASNA00003152601 | 31 Jan 2027 |
+| bizSAFE Level 3 — Workplace Safety and Health Council | Certificate E43636 | To 22 October 2026. Expired. Renewal in progress |
+| BCA Registered Contractor, CR01 Minor Construction Works, Single Grade | — | To 31 October 2028 (BCA Directory, checked 12 October 2026) |
+| SCAL / SLOTS trade subcontractors, CS08 Structural Steel Work | Certificate 23/SM/0367 | To 31 October 2028 |
+| Work injury compensation insurance — China Taiping Insurance (Singapore) | Policy DWCASNA00003152601 | 1 February 2026 to 31 January 2027 |
 
-We do not hold ISO 9001, 14001 or 45001. We'd rather say so than let a form imply otherwise. Quality control on our side runs on two things: only MOM-registered operators go on a machine, and every timecard is signed on site and reconciled before we bill.
+The company does not hold ISO 9001, ISO 14001, or ISO 45001. Further particulars are in [Certifications.md](Certifications.md).
 
-Details and certificate copies: [Certifications.md](./Certifications.md)
+## Corporate particulars
 
-## Company details
+The principal and secondary activities are stated as in the ACRA Business Profile dated 9 June 2026.
 
-| | |
+| Item | Particulars |
 |---|---|
 | Registered name | JIA AN CONSTRUCTION PTE. LTD. |
 | UEN | 202204260G |
+| Date of incorporation | 8 February 2022 |
 | Entity type | Exempt Private Company Limited by Shares |
-| Incorporated | 8 February 2022 |
-| Principal activity | General Contractors — Building Construction incl. Major Upgrading Works (SSIC 41001) |
-| Secondary activity | Other Specialised Construction Activities N.E.C. (SSIC 43909) |
-| Registered office | 1 North Bridge Road, #06-17 High Street Centre, Singapore 179094 |
-| Banker | Maybank Singapore Limited — Clementi Branch (SWIFT MBBESGS2) |
+| Registered office | 1 North Bridge Road, #06-17, High Street Centre, Singapore 179094 |
+| Principal activity | General contractors for building construction and major upgrading works (SSIC 41001) |
+| Secondary activity | Other specialised construction activities N.E.C. (SSIC 43909) |
 
-## Talk to us
+Bank account details are not stated in this profile.
 
-**Mr. Jason Lan**
-+65 8546 1360 · jiaanjason1360@gmail.com
-jiaanconstruction.com
+## Contact
 
-If you have cranes going up and no crew lined up, call. We'll tell you straight whether we can cover it.
+- Contact: Mr. Jason Lan, Director
+- Telephone: +65 8546 1360
+- Email: jiaanjason1360@gmail.com
+- Website: jiaanconstruction.com
+- Office: 1 North Bridge Road, #06-17, High Street Centre, Singapore 179094
