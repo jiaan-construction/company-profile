@@ -1,7 +1,7 @@
 # JIA AN CONSTRUCTION PTE. LTD.
 
 **Tower crane operators for Singapore construction sites**
-UEN 202204260G · Incorporated 8 February 2022 · bizSAFE Level 3
+UEN 202204260G · Incorporated 8 February 2022 · bizSAFE Level 3 (expired 22 Oct 2026)
 
 ---
 

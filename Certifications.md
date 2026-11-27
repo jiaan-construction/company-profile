@@ -5,7 +5,7 @@
 
 ---
 
-## Current
+## Registrations
 
 ### bizSAFE Level 3 — Workplace Safety and Health Council
 
@@ -13,10 +13,10 @@
 |---|---|
 | Certificate no. | **E43636** |
 | Issued | 23 October 2023 |
-| Valid to | **22 October 2026** — renewal in progress |
+| Status | **Expired** on 22 October 2026 — renewal in progress |
 | Signed by | Christopher Koh, General Manager, WSH Council |
 
-bizSAFE Level 3 means our risk management plan has been assessed by an approved auditor, not merely that we attended a course. It is the minimum safety threshold most main contractors and public-sector projects require.
+This certificate is no longer valid. bizSAFE Level 3 means our risk management plan has been assessed by an approved auditor, not merely that we attended a course. It is the minimum safety threshold most main contractors and public-sector projects require.
 
 ### BCA Registered Contractor — CR01
 
@@ -58,7 +58,7 @@ Every worker we deploy is covered. A copy of the certificate is displayed at our
 
 We would rather write that plainly than tick a box and hope nobody checks. Where a pre-qualification form asks how quality and safety are controlled in the absence of a certified management system, our answer is:
 
-- **Safety** runs on the bizSAFE Level 3 framework — risk management plan, site-specific lifting arrangements, daily pre-start checks, toolbox briefings, PPE and rigging gear control, and coordination with the main contractor's HSE team.
+- **Safety** follows the practices set up under bizSAFE Level 3 (certificate expired 22 October 2026) — risk management plan, site-specific lifting arrangements, daily pre-start checks, toolbox briefings, PPE and rigging gear control, and coordination with the main contractor's HSE team.
 - **Quality** runs on two hard rules: only MOM-registered operators go on a machine, and every timecard is signed on site and reconciled against the main contractor's records before we bill.
 
 **Product accreditation — not applicable.** We are a service subcontractor, not a manufacturer.
@@ -69,13 +69,13 @@ We would rather write that plainly than tick a box and hope nobody checks. Where
 
 | Item | Expires | Lead time to start |
 |---|---|---|
-| **bizSAFE Level 3** | **22 Oct 2026** | Audit booking + RM plan review — start at least 3 months ahead |
+| **bizSAFE Level 3** | **Expired 22 Oct 2026** | Audit booking + RM plan review — start at least 3 months ahead |
 | WICA insurance | 31 Jan 2027 | Renew with insurer 1 month ahead |
 | SLOTS CS08 | 31 Oct 2028 | — |
 | BCA CR01 | 1 Nov 2028 | — |
 
 > **This page states our certification status as at 22 August 2026.**
-> bizSAFE Level 3 expires on 22 October 2026. If you are reading this after that date, ask us for the current certificate rather than relying on this page — we would rather send you the live document than have you quote a lapsed one in a submission.
+> Updated 27 November 2026: bizSAFE Level 3 expired on 22 October 2026 and renewal is in progress. Please do not quote it as current in a submission; ask us for the new certificate.
 
 ---
 

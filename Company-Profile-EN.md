@@ -1,7 +1,7 @@
 # JIA AN CONSTRUCTION PTE. LTD.
 
 **Tower crane operators for Singapore construction sites**
-UEN 202204260G · Incorporated 8 February 2022 · bizSAFE Level 3
+UEN 202204260G · Incorporated 8 February 2022 · bizSAFE Level 3 (expired 22 Oct 2026)
 
 ---
 
@@ -49,13 +49,13 @@ Full project list: [Track-Record.md](./Track-Record.md)
 
 **Paperwork that survives an audit.** Every operator is MOM-registered for the machine they're on. Timecards are signed on site and reconciled monthly against your records before we raise anything.
 
-**Safety, run with your team not against it.** bizSAFE Level 3. Site-specific lifting arrangements agreed with your competent person, daily pre-start checks, toolbox briefings, PPE and rigging gear control, wind-speed cut-off discipline, and anti-collision planning where cranes overlap. We work to your HSE team's permit-to-work system, not a parallel one of our own.
+**Safety, run with your team not against it.** Our bizSAFE Level 3 certificate expired on 22 October 2026; renewal is in progress. Site-specific lifting arrangements agreed with your competent person, daily pre-start checks, toolbox briefings, PPE and rigging gear control, wind-speed cut-off discipline, and anti-collision planning where cranes overlap. We work to your HSE team's permit-to-work system, not a parallel one of our own.
 
 ## Registrations & insurance
 
 | | Reference | Valid to |
 |---|---|---|
-| bizSAFE Level 3 — WSH Council | Cert. E43636 | 22 Oct 2026 — renewal in progress |
+| bizSAFE Level 3 — WSH Council | Cert. E43636 | **Expired** 22 Oct 2026 — renewal in progress |
 | BCA Registered Contractor — CR01 Minor Construction Works | Single Grade | 1 Nov 2028 |
 | SCAL / SLOTS — CS08 Structural Steel Work | Cert. 23/SM/0367 | 31 Oct 2028 |
 | Work Injury Compensation — China Taiping Insurance (Singapore) | Policy DWCASNA00003152601 | 31 Jan 2027 |
