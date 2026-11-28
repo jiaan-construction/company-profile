@@ -56,8 +56,6 @@ Every worker we deploy is covered. A copy of the certificate is displayed at our
 
 **ISO 9001, ISO 14001, ISO 45001 — none.**
 
-We would rather write that plainly than tick a box and hope nobody checks. Where a pre-qualification form asks how quality and safety are controlled in the absence of a certified management system, our answer is:
-
 - **Safety** follows the practices set up under bizSAFE Level 3 (certificate expired 22 October 2026) — risk management plan, site-specific lifting arrangements, daily pre-start checks, toolbox briefings, PPE and rigging gear control, and coordination with the main contractor's HSE team.
 - **Quality** runs on two hard rules: only MOM-registered operators go on a machine, and every timecard is signed on site and reconciled against the main contractor's records before we bill.
 

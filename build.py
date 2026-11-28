@@ -51,7 +51,9 @@ def md(src):
         elif re.match(r'^#{1,4} ', ln):                            # 标题
             lvl = len(ln) - len(ln.lstrip('#'))
             raw = ln[lvl:].strip()
-            slug = re.sub(r'[^a-z0-9]+', '-', raw.lower()).strip('-')
+            aliases = {"Overview": "overview", "Services": "services", "About": "about",
+                       "首页": "overview", "核心服务": "services", "关于我们": "about"}
+            slug = aliases.get(raw) or re.sub(r'[^a-z0-9]+', '-', raw.lower()).strip('-')
             if slug in used_ids:
                 n = 2
                 while f'{slug}-{n}' in used_ids:
@@ -107,12 +109,34 @@ def clean(h):
     return h[4:].lstrip() if h.startswith('<hr>') else h
 
 
+def split_named(html):
+    parts = {"overview": "", "services": "", "about": ""}
+    for chunk in re.split(r'(?=<h2 id=")', html):
+        matched = re.match(r'<h2 id="(overview|services|about)">', chunk)
+        if matched:
+            parts[matched.group(1)] += chunk
+    return parts
+
+
+def drop_opening_heading(html):
+    return re.sub(r'^<h2 id="overview">.*?</h2>\s*', '', html, count=1, flags=re.S)
+
+
 body = {k: clean(md(strip_h1((HERE / v).read_text(encoding='utf-8')))) for k, v in DOCS.items()}
-(HERE / 'index.html').write_text(
-    (HERE / 'template.html').read_text(encoding='utf-8')
-    .replace('<!--EN-->',    body['en'])
-    .replace('<!--ZH-->',    body['zh'])
-    .replace('<!--TRACK-->', body['track'])
-    .replace('<!--CERTS-->', body['certs']),
-    encoding='utf-8')
+en, zh = split_named(body['en']), split_named(body['zh'])
+en['overview'] = drop_opening_heading(en['overview'])
+zh['overview'] = drop_opening_heading(zh['overview'])
+for part in (en, zh):
+    for name in part:
+        part[name] = part[name].replace(' id="overview"', '').replace(' id="services"', '').replace(' id="about"', '')
+page = (HERE / 'template.html').read_text(encoding='utf-8')
+for key, value in {
+    '<!--OVERVIEW_EN-->': en['overview'], '<!--SERVICES_EN-->': en['services'], '<!--ABOUT_EN-->': en['about'],
+    '<!--OVERVIEW_ZH-->': zh['overview'], '<!--SERVICES_ZH-->': zh['services'], '<!--ABOUT_ZH-->': zh['about'],
+    '<!--TRACK-->': body['track'], '<!--CERTS-->': body['certs'],
+}.items():
+    if key not in page:
+        raise SystemExit('template missing ' + key)
+    page = page.replace(key, value)
+(HERE / 'index.html').write_text(page, encoding='utf-8')
 print('index.html 已生成', (HERE / 'index.html').stat().st_size, 'bytes')
