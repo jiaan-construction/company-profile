@@ -1,16 +1,12 @@
-> 2026-11-28. Commercial page, not the internal fact file. Project figures are the position at 31 October 2026. bizSAFE Level 3 expired on 22 October 2026; renewal is in progress. Chinese text is on the 中文 tab.
-
 # JIA AN CONSTRUCTION PTE. LTD.
 
 ## Overview
 
-JIA AN Construction supplies qualified tower crane operators to main contractors in Singapore, and coordinates their deployment across sites. The cranes covered are saddle-jib tower cranes and luffing-jib tower cranes. A luffing-jib crane is a type of tower crane, not a separate category of plant.
+JIA AN Construction supplies qualified tower crane operators to main contractors in Singapore, and coordinates their deployment across sites. The cranes covered are saddle-jib tower cranes and luffing-jib tower cranes.
 
 The company was incorporated on 8 February 2022. The work has covered residential, commercial, industrial, and infrastructure projects.
 
-From incorporation to 31 October 2026, operators had been supplied to **27 project sites** for 16 main contractor groups. Seventeen of those sites were still active on that date. Those three figures are a snapshot. They are not a statement of which sites are active today.
-
-Repeat engagements up to that date include China Harbour Engineering Company (4 sites), Weima Builders (4), the Chip Eng Seng group (4), and LC&T Builder (1971) (2), with further work for Teambuild Engineering & Construction and Sinohydro Corporation. The [track record](#track) lists 18 contractor names, because some groups appear under more than one name.
+From incorporation to 31 October 2026, operators had been supplied to **27 project sites** for 16 main contractor groups. Seventeen of those sites were still active on that date.
 
 The office arranges deployment, shifts, and operator changes for the main contractor.
 

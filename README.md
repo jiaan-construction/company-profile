@@ -25,7 +25,7 @@ We put MOM-registered tower crane operators on site and keep them there. Day shi
 
 On most of our projects the cranes belong to the main contractor. We are not a plant hire company — what we bring is the crew, the shift cover, and the compliance paperwork.
 
-Since February 2022: **24 project sites, 14 main contractors, and 14 of those sites are with contractors who came back to us.**
+As at 31 October 2026: **27 project sites, 16 main contractor groups and 17 active sites.**
 
 ---
 
