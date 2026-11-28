@@ -45,7 +45,7 @@ nav{justify-self:center}
 nav{display:flex;gap:clamp(12px,2vw,24px);align-items:center}
 nav a{color:var(--title);text-decoration:none;font:700 14px/1 var(--sans);padding:10px 0;border-bottom:2px solid transparent}
 nav a[aria-current="location"]{color:var(--red);border-bottom-color:var(--red)}
-nav a:focus-visible,.lang button:focus-visible,.menu:focus-visible,.cta:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+section:focus-visible,nav a:focus-visible,.lang button:focus-visible,.menu:focus-visible,.cta:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 
 .overview-copy{max-width:860px;margin:32px auto 0;text-align:left}
 .hero{text-align:center;padding:72px 24px 56px;border-bottom:1px solid var(--line)}
@@ -139,12 +139,12 @@ footer a{color:var(--muted)}
   <p class="lead en">Qualified operators. Flexible shift arrangements. Coordinated deployment across multiple construction sites.</p>
   <p class="lead zh">合资格操作人员。按项目安排班次。跨工地统一调度。</p>
   <div class="stats">
-    <div class="stat"><b>27</b><span class="en">Project Sites</span><span class="zh">项目现场</span></div>
-    <div class="stat"><b>16</b><span class="en">Contractor Groups</span><span class="zh">总包集团</span></div>
-    <div class="stat"><b>17</b><span class="en">Active Sites</span><span class="zh">当时在建</span></div>
+    <div class="stat"><b><!--STAT_SITES--></b><span class="en">Project Sites</span><span class="zh">项目现场</span></div>
+    <div class="stat"><b><!--STAT_GROUPS--></b><span class="en">Contractor Groups</span><span class="zh">总包集团</span></div>
+    <div class="stat"><b><!--STAT_ACTIVE--></b><span class="en">Active Sites</span><span class="zh">当时在建</span></div>
   </div>
-  <p class="asof en">As at 31 October 2026</p>
-  <p class="asof zh">统计截止 2026 年 10 月 31 日</p>
+  <p class="asof en">As at <!--SNAPSHOT_EN--></p>
+  <p class="asof zh">统计截止 <!--SNAPSHOT_ZH--></p>
   <a class="cta" href="#contact"><span class="en">Contact Us</span><span class="zh">联系我们</span></a>
   <div class="overview-copy en"><!--OVERVIEW_EN--></div>
   <div class="overview-copy zh"><!--OVERVIEW_ZH--></div>
@@ -167,8 +167,8 @@ footer a{color:var(--muted)}
 
 <footer><div class="in">
   JIA AN CONSTRUCTION PTE. LTD. · UEN 202204260G<br>
-  <span class="en">Project figures are as at 31 October 2026. Each item on Compliance has its own check date.</span>
-  <span class="zh">项目统计截至 2026 年 10 月 31 日。各项资质的核对日期见资质栏目。</span>
+  <span class="en">Project figures are as at <!--SNAPSHOT_EN-->. Each item on Compliance has its own check date.</span>
+  <span class="zh">项目统计截至 <!--SNAPSHOT_ZH-->。各项资质的核对日期见资质栏目。</span>
 </div></footer>
 
 <script>
@@ -178,19 +178,23 @@ const menu = document.querySelector('.menu');
 const languageOptions = [...document.querySelectorAll('[data-set-lang]')];
 const navLinks = [...nav.querySelectorAll('a')];
 const sections = [...document.querySelectorAll('.hero, main > section')];
+let selectedSection = null;
+let selectedScroll = null;
+let currentSection = sections[0];
 
 function setMenu(open) {
   nav.classList.toggle('open', open);
   menu.setAttribute('aria-expanded', String(open));
 }
 function visibleSection() {
+  if (selectedSection && Math.abs(window.scrollY - selectedScroll) < 4) return selectedSection;
   const edge = parseFloat(getComputedStyle(root).scrollPaddingTop) + 2;
-  return [...sections].reverse().find(section => section.getBoundingClientRect().top <= edge)
-    || sections[0];
+  if (window.scrollY + window.innerHeight >= root.scrollHeight - 2) return sections.at(-1);
+  return [...sections].reverse().find(section => section.getBoundingClientRect().top <= edge) || sections[0];
 }
 function updateNavigation() {
-  const section = visibleSection();
-  const id = section.id === 'contact' ? 'about' : section.id;
+  currentSection = visibleSection();
+  const id = currentSection.id === 'contact' ? 'about' : currentSection.id;
   for (const link of navLinks) {
     if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
@@ -217,33 +221,49 @@ function applyLanguage(language) {
 function languageFromUrl() {
   return new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en';
 }
+function showSection(section, focus = false) {
+  if (focus) {
+    section.tabIndex = -1;
+    section.focus({preventScroll: true});
+  }
+  if (section.id === 'overview') window.scrollTo(0, 0);
+  else section.scrollIntoView({block: 'start'});
+  selectedSection = section;
+  selectedScroll = window.scrollY;
+  updateNavigation();
+}
 for (const button of languageOptions) {
+  let beforePointer = null;
+  button.addEventListener('pointerdown', () => { beforePointer = currentSection; });
   button.addEventListener('click', () => {
     const language = button.dataset.setLang;
+    const section = beforePointer || currentSection;
+    beforePointer = null;
     if (language === root.dataset.lang) return;
-    const requested = document.getElementById(location.hash.slice(1));
-    const section = sections.includes(requested) ? requested : visibleSection();
     setMenu(false);
     const url = new URL(location.href);
     if (language === 'zh') url.searchParams.set('lang', 'zh');
     else url.searchParams.delete('lang');
     url.hash = section.id;
-    history.replaceState(null, '', url);
+    history.pushState(null, '', url);
     applyLanguage(language);
-    if (section.id === 'overview') window.scrollTo(0, 0);
-    else section.scrollIntoView({block: 'start'});
-    updateNavigation();
+    showSection(section);
   });
 }
-menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-nav.addEventListener('click', event => {
-  const link = event.target.closest('a');
+menu.addEventListener('click', event => {
+  const open = !nav.classList.contains('open');
+  setMenu(open);
+  if (open && event.detail === 0) navLinks[0].focus({preventScroll: true});
+});
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
   if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const section = document.getElementById(link.hash.slice(1));
+  if (!sections.includes(section)) return;
   event.preventDefault();
   setMenu(false);
   if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-  document.getElementById(link.hash.slice(1)).scrollIntoView({block: 'start'});
-  updateNavigation();
+  showSection(section, event.detail === 0 || nav.contains(link));
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && nav.classList.contains('open')) {
@@ -253,7 +273,17 @@ document.addEventListener('keydown', event => {
 });
 window.addEventListener('scroll', updateNavigation, {passive: true});
 window.addEventListener('resize', updateNavigation);
-window.addEventListener('popstate', () => applyLanguage(languageFromUrl()));
+function restoreUrl() {
+  setMenu(false);
+  applyLanguage(languageFromUrl());
+  const target = document.getElementById(location.hash.slice(1));
+  if (sections.includes(target)) showSection(target);
+  else if (!location.hash) showSection(sections[0]);
+}
+history.scrollRestoration = 'manual';
+window.addEventListener('popstate', restoreUrl);
+window.addEventListener('hashchange', restoreUrl);
+window.addEventListener('pageshow', restoreUrl);
 applyLanguage(languageFromUrl());
 </script>
 </body>

@@ -4,6 +4,7 @@
 改了 .md 就跑一次 `python3 build.py`，再把 index.html 一起推。
 只依赖标准库——这台机器上没装 markdown 库，也不打算为一页纸装。
 """
+import datetime as dt
 import html
 import pathlib
 import re
@@ -155,19 +156,59 @@ TRACK_TERMS = {
 }
 
 
-def track_zh(source):
+def track_snapshot(source):
+    date = re.search(r'Project status as at \*\*([\d A-Za-z]+)\*\*\.', source)
+    groups = re.search(r'Main contractor groups: \*\*(\d+)\*\*\.', source)
+    if not date or not groups:
+        raise ValueError('Track Record requires a snapshot date and contractor group count')
+    as_of = dt.datetime.strptime(date[1], '%d %B %Y').date()
+    rows = [[cell.strip() for cell in line.strip('|').split('|')]
+            for line in source.splitlines() if re.match(r'^\| \d+ \|', line)]
+    if not rows or any(len(row) != 7 or not row[1] or not row[2] for row in rows):
+        raise ValueError('Invalid project rows')
+    if [int(row[0]) for row in rows] != list(range(1, len(rows) + 1)):
+        raise ValueError('Project rows must be numbered once in order')
+    group_count = int(groups[1])
+    if not 1 <= group_count <= len({row[2] for row in rows}):
+        raise ValueError('Contractor group count does not match the track record')
+    active = sum(row[-1] == 'Ongoing' for row in rows)
+    date_zh = f'{as_of.year} 年 {as_of.month} 月 {as_of.day} 日'
+    return rows, len(rows), group_count, active, date[1], date_zh
+
+
+def certification_signature(source, chinese=False):
+    result = []
+    for line in source.splitlines():
+        if not line.startswith('| '):
+            continue
+        cells = [cell.strip() for cell in line.strip('|').split('|')]
+        if len(cells) != 3:
+            raise ValueError('Invalid certification row')
+        product, credential, expiry = cells
+        match = re.search(r'(\d{4}) 年 (\d+) 月 (\d+) 日' if chinese else r'\d+ [A-Za-z]+ \d{4}', expiry)
+        if not match:
+            continue
+        date = dt.date(*map(int, match.groups())) if chinese else dt.datetime.strptime(match[0], '%d %B %Y').date()
+        keys = tuple(re.findall(r'\b[A-Z]+\d+[A-Z\d]*\b|\b\d+/[A-Z]+/\d+\b', credential))
+        status = ('已于' in expiry and '到期' in expiry, '续办中' in expiry) if chinese else ('Expired' in expiry, 'Renewal in progress' in expiry)
+        result.append((keys, date, status))
+    return result
+
+
+def track_zh(source, date, groups):
     rows = ['| # | 项目 | 总包 | 工程类别 | 机型／班次 | 开始年份 | 状态 |',
             '|---|---|---|---|---|---|---|']
-    for line in source.splitlines():
-        if re.match(r'^\| \d+ \|', line):
-            cells = [cell.strip() for cell in line.strip('|').split('|')]
-            for index in (3, 4, 6):
-                cells[index] = TRACK_TERMS[cells[index]]
-            rows.append('| ' + ' | '.join(cells) + ' |')
+    for source_row in source:
+        cells = source_row.copy()
+        for index in (3, 4, 6):
+            cells[index] = TRACK_TERMS[cells[index]]
+        rows.append('| ' + ' | '.join(cells) + ' |')
     return '\n'.join([
         '## 项目业绩',
         '',
-        '项目状态截至 **2026 年 10 月 31 日**。',
+        f'项目状态截至 **{date}**。',
+        '',
+        f'总包集团：**{groups}** 家。',
         '',
         *rows,
         '',
@@ -176,9 +217,15 @@ def track_zh(source):
 
 
 sources = {k: strip_h1((HERE / v).read_text(encoding='utf-8')) for k, v in DOCS.items()}
-sources['track_zh'] = track_zh(sources['track'])
+rows, total, groups, active, date_en, date_zh = track_snapshot(sources['track'])
+sources['track_zh'] = track_zh(rows, date_zh, groups)
+signatures = certification_signature(sources['certs'])
+if len(signatures) != 4 or signatures != certification_signature(sources['certs_zh'], chinese=True):
+    raise ValueError('English and Chinese certification numbers, dates or statuses differ')
 body = {k: clean(md(src)) for k, src in sources.items()}
 en, zh = split_named(body['en']), split_named(body['zh'])
+if not all(en.values()) or not all(zh.values()):
+    raise ValueError('Company profile is missing a translated section')
 en['overview'] = drop_opening_heading(en['overview'])
 zh['overview'] = drop_opening_heading(zh['overview'])
 for part in (en, zh):
@@ -186,6 +233,8 @@ for part in (en, zh):
         part[name] = part[name].replace(' id="overview"', '').replace(' id="services"', '').replace(' id="about"', '')
 page = (HERE / 'template.html').read_text(encoding='utf-8')
 for key, value in {
+    '<!--STAT_SITES-->': str(total), '<!--STAT_GROUPS-->': str(groups), '<!--STAT_ACTIVE-->': str(active),
+    '<!--SNAPSHOT_EN-->': date_en, '<!--SNAPSHOT_ZH-->': date_zh,
     '<!--OVERVIEW_EN-->': en['overview'], '<!--SERVICES_EN-->': en['services'], '<!--ABOUT_EN-->': en['about'],
     '<!--OVERVIEW_ZH-->': zh['overview'], '<!--SERVICES_ZH-->': zh['services'], '<!--ABOUT_ZH-->': zh['about'],
     '<!--TRACK_EN-->': body['track'], '<!--TRACK_ZH-->': body['track_zh'],

@@ -6,8 +6,6 @@ JIA AN Construction supplies qualified tower crane operators to main contractors
 
 The company was incorporated on 8 February 2022. The work has covered residential, commercial, industrial, and infrastructure projects.
 
-From incorporation to 31 October 2026, operators had been supplied to **27 project sites** for 16 main contractor groups. Seventeen of those sites were still active on that date.
-
 The office arranges deployment, shifts, and operator changes for the main contractor.
 
 ## Services

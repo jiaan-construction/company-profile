@@ -4,6 +4,8 @@
 
 Project status as at **31 October 2026**.
 
+Main contractor groups: **16**.
+
 | # | Project | Main contractor | Sector | Crane / shift | Since | Status |
 |---|---|---|---|---|---|---|
 | 1 | 15 Enggor Street mixed development | China Harbour Engineering Company (CHEC) | Commercial & residential | Tower crane | 2026 | Ongoing |
